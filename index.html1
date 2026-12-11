@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP CHAT | آرپی چت</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:tahoma}
+header{background:#151515;padding:22px;text-align:center;border-bottom:2px solid #d6aa35}
+header h1{margin:0;color:#e5b83f;font-size:30px}
+header p{color:#aaa;font-size:12px}
+main{max-width:500px;margin:30px auto;padding:15px}
+.panel{background:#171717;border:1px solid #44391f;border-radius:17px;padding:20px}
+h2{color:#e5b83f;text-align:center}
+input{width:100%;padding:14px;margin:8px 0;background:#101010;color:white;border:1px solid #554525;border-radius:10px;font-size:15px}
+button{border:0;border-radius:10px;padding:14px;background:#d6aa35;color:#111;font-weight:bold;font-size:15px;cursor:pointer}
+.full{width:100%;margin-top:12px}
+#chat{display:none}
+#messages{height:350px;overflow:auto;background:#0d0d0d;border-radius:12px;padding:12px;margin:15px 0}
+.message{background:#282319;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.message b{color:#e5b83f}
+.send{display:flex;gap:7px}
+.send input{flex:1;min-width:0}
+.send button{margin-top:8px}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>𝐑𝐏 𝐂𝐇𝐀𝐓</h1>
+<p>دنیای گفت‌وگوی آرپی سیتی</p>
+</header>
+
+<main>
+<section class="panel" id="login">
+<h2>ورود به حساب</h2>
+<input id="username" maxlength="20" placeholder="نام کاربری">
+<button class="full" onclick="login()">ورود به چت</button>
+</section>
+
+<section class="panel" id="chat">
+<h2>اتاق گفت‌وگو</h2>
+<p>خوش آمدی <b id="userLabel"></b></p>
+<div id="messages">
+<div class="message">به RP CHAT خوش آمدی!</div>
+</div>
+<div class="send">
+<input id="messageInput" maxlength="500" placeholder="پیامت را بنویس...">
+<button onclick="sendMessage()">ارسال</button>
+</div>
+<button class="full" style="background:#444;color:white" onclick="logout()">خروج</button>
+</section>
+</main>
+<footer>RP CITY © 2026</footer>
+
+<script>
+let currentUser="";
+function login(){
+ const name=document.getElementById("username").value.trim();
+ if(name.length<2){alert("نام کاربری حداقل ۲ حرف باشد");return;}
+ currentUser=name;
+ document.getElementById("userLabel").textContent=name;
+ document.getElementById("login").style.display="none";
+ document.getElementById("chat").style.display="block";
+}
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const value=input.value.trim();
+ if(!value)return;
+ const item=document.createElement("div");
+ item.className="message";
+ const name=document.createElement("b");
+ name.textContent=currentUser+" : ";
+ const msg=document.createElement("span");
+ msg.textContent=value;
+ item.append(name,msg);
+ const box=document.getElementById("messages");
+ box.appendChild(item);
+ box.scrollTop=box.scrollHeight;
+ input.value="";
+}
+function logout(){
+ currentUser="";
+ document.getElementById("chat").style.display="none";
+ document.getElementById("login").style.display="block";
+}
+document.getElementById("messageInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+</body>
+</html>
