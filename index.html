@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RP CHAT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Tahoma,Arial}
+header{background:#151515;padding:20px;text-align:center;border-bottom:2px solid #d6aa35}
+header h1{color:#e5b83f;margin:0}
+header p{color:#aaa;font-size:13px}
+.container{max-width:500px;margin:35px auto;padding:15px}
+.card{background:#171717;border:1px solid #383027;border-radius:17px;padding:22px}
+h2{text-align:center;color:#e5b83f}
+input{width:100%;padding:14px;margin:8px 0;background:#101010;color:white;border:1px solid #514326;border-radius:10px;font-size:15px}
+button{width:100%;padding:14px;margin-top:12px;background:#d6aa35;color:#111;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#f0c958}
+#chat{display:none}
+#messages{height:300px;overflow-y:auto;background:#101010;border-radius:10px;padding:12px;margin:15px 0}
+.message{background:#29251b;padding:10px;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
+small{color:#d6aa35}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>𝐑𝐏 𝐂𝐇𝐀𝐓</h1>
+<p>چت روم اختصاصی آرپی سیتی</p>
+</header>
+
+<div class="container">
+<div class="card" id="login">
+<h2>ورود به RP CHAT</h2>
+<input id="username" placeholder="نام کاربری خود را وارد کنید">
+<button onclick="login()">ورود به چت</button>
+</div>
+
+<div class="card" id="chat">
+<h2>اتاق گفت‌وگو</h2>
+<p>کاربر: <span id="userLabel"></span></p>
+<div id="messages">
+<div class="message">به RP CHAT خوش آمدید!</div>
+</div>
+<input id="messageInput" placeholder="پیام خود را بنویسید...">
+<button onclick="sendMessage()">ارسال پیام</button>
+<button onclick="logout()" style="background:#444;color:white">خروج از حساب</button>
+</div>
+</div>
+
+<footer>RP CITY © 2026</footer>
+
+<script>
+let currentUser = "";
+
+function login(){
+ const name=document.getElementById("username").value.trim();
+ if(name.length<2){
+  alert("نام کاربری باید حداقل ۲ حرف باشد");
+  return;
+ }
+ currentUser=name;
+ document.getElementById("userLabel").textContent=name;
+ document.getElementById("login").style.display="none";
+ document.getElementById("chat").style.display="block";
+}
+
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const text=input.value.trim();
+ if(!text)return;
+
+ const box=document.createElement("div");
+ box.className="message";
+
+ const user=document.createElement("small");
+ user.textContent=currentUser+" : ";
+
+ const content=document.createElement("span");
+ content.textContent=text;
+
+ box.appendChild(user);
+ box.appendChild(content);
+
+ document.getElementById("messages").appendChild(box);
+ document.getElementById("messages").scrollTop=
+ document.getElementById("messages").scrollHeight;
+ input.value="";
+}
+
+function logout(){
+ currentUser="";
+ document.getElementById("chat").style.display="none";
+ document.getElementById("login").style.display="block";
+}
+</script>
+</body>
+</html>
